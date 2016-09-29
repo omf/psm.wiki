@@ -151,7 +151,7 @@ Element identification:
 - estados: 
   - two: A and B
 - transitions:
-  - for: a loop in A, a loop in B, a transition from A to B and a transition from B to A.
+  - four: a loop in A, a loop in B, a transition from A to B and a transition from B to A.
 - conditions:
   - two: i == 0, i == 1
 
@@ -169,33 +169,33 @@ Code
     
     class FlipFlop(StateMachine):
         def __init__(self, id):
-            self.i = 0 #variable de máquina de estados
+            self.i = 0 # state machine variable
     
             self._initStateMachine()
     
     
         def _initStateMachine(self):
-            # estados (dos: A y B)
+            # two states
             A = State("A", self)
             B = State("B", self)
     
-            # transiciones (cuatro: un bucle en A, un bucle en B, una transición de A a B y otra de B a A)
+            # four transitions
             stayA = StateTransition("stayA")
             stayB = StateTransition("stayB")
             aToB = StateTransition("A to B")
             bToA = StateTransition("B to A")
     
-    #condiciones (dos: i == 0 e i == 1)
+    # two conditions
     i0 = LambdaCondition("i == 0", lambda SM: SM.i == 0)
     i1 = LambdaCondition("i == 1", lambda SM: SM.i == 1)
     
-    # asignación de condiciones a transiciones
+    # assinging conditions to transitions
     stayA.add_condition(i0)
     stayB.add_condition(i1)
     aToB.add_condition(i1)
     bToA.add_condition(i0)
     
-    # asignación de transiciones a estados
+    # assinging transitions to states
     A.set_stay_transition(stayA)
     A.add_state_transition(aToB, B)
     B.set_stay_transition(stayB)
@@ -203,10 +203,10 @@ Code
     
     self.set_initial_state(A)
     
-    En un programa de prueba:
-    
+Test:
+    ...
     flipflop = FlipFlop("FLIPFLOP")
-    
+    ...
     # el estado inicial de la máquina es el primer estado creado ("A" en este caso)
     # aquí entramos y permanecemos en A
     flipflop.i = 0
