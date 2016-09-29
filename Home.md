@@ -35,10 +35,24 @@ Members:
 A State.
 
 Members:
-	- State(id, SateMachine): el constructor acepta dos parámetros. El Id por ser un Element y la máquina de estados a la que va a pertenecer. Los elementos de una máquina se crean en en una clase heredada de StateMachine, así que el segundo parámetro será típicamente "self". Durante la construcción del State, éste se autoañade a la máquina de estados.
-	- run(stateMachine): se ejecuta en cada tick una vez hemos entrado en el estado y sigamos en él. Se encarga de evaluar cada transición y de ejecutar la tarea (task()) asignada al estado mientras la máquina de estados se encuentre en ese estado.
-	- set_stay_transition(transition): asigna la transición encargada de decidir bajo qué condiciones permanecemos en el estado (bucle). Sólo existe una stay_transition.
-	- add_state_transition(transition, toState): añade una transición a un estado.
-	- __enter(stateMachine): privado. Se ejecuta al entrar en el estado. Invoca a onEnter si existe.
-	- __leave(stateMachine): privado. se ejecuta al salir del estado. Invoca a onLeave si existe.
-	- __task(stateMachine): privado. ejecutada por run() en cada ciclo antes de evaluar cada transición. Invoca a onTask si existe.
+
+  - `State(id, sateMachine)`: takes an id and the parent StateMachine object
+  - `run(stateMachine)`: invoked by stateMachine on every StateMachine step. Evaluates all the State's StateTransitions and runs the asigned task.
+  - `set_stay_transition(stateTransition)`: assigns the loop StateTransition. That is, the transition that is evaluated after the rest of transitions are evaluated and none of them is going to be followed.
+  - `add_state_transition(stateTransition, toState)`: adds a stateTransition and the state that should be followed if stateTransition evaluates to true.
+  - `_enter(stateMachine)`: invoked when stateMachine enters this State
+  - `_leave(stateMachine)`: invoked when stateMachine exits this State
+  - `task(stateMachine)`: task to always run in every execution.
+
+
+### StateTransition
+![Structure](https://github.com/omf/psm/blob/master/images/transition.png)
+
+A state transition.
+
+Members:
+  - `StateTransition(id)`
+  - `log_once()`: tells the transition to only log once wether the condition/s evaluation is true.
+  - `add_condition(condition)`: adds a TransitionCondition. Adding more than one condition implies an AND operation between them.
+  - `follow(stateMachine)`: evals the assigned conditions and returning the next state.
+ 
