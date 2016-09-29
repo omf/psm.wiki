@@ -207,27 +207,25 @@ Test:
 
     ...
 
-
     flipflop = FlipFlop("FLIPFLOP")
-
 
     ...
 
 
-    # el estado inicial de la máquina es el primer estado creado ("A" en este caso)
-    # aquí entramos y permanecemos en A
+    # initial state is A
+    # stay in state A
     flipflop.i = 0
     flipflop.run()
     flipflop.run()
     flipflop.run()
     
-    # forzamos cambio de estado por la condición "i == 1"
+    # state change due to "i == 1"
     flipflop.i = 1
-    flipflop.run() #se traza toda la transición (junto con la condición que la provocó) y la salida de A
-    flipflop.run() #se traza la entrada a B
-    flipflop.run() #permanecemos en B
+    flipflop.run() # logs the full transition
+    flipflop.run() # logs entering A
+    flipflop.run() # logs staying in B
     
-    # forzamos cambio de estado por la condición "i == 0"
+    # state change due to "i == 0"
     flipflop.i = 0
     flipflop.run()
     flipflop.run()
