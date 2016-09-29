@@ -204,9 +204,16 @@ Code
     self.set_initial_state(A)
     
 Test:
+
     ...
+
+
     flipflop = FlipFlop("FLIPFLOP")
+
+
     ...
+
+
     # el estado inicial de la máquina es el primer estado creado ("A" en este caso)
     # aquí entramos y permanecemos en A
     flipflop.i = 0
