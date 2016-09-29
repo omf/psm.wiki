@@ -1,15 +1,15 @@
 PSM - Python State Machine
 
-### Descripción
+# Descripción
 This is a framework for defining state machines using Python.
 
 Inputs to the state machine should be evaluated on transition states and outputs should be evaluated on states (Moore state machine).
 
 
-### Structure
+# Structure
 ![Structure](https://github.com/omf/psm/blob/master/images/psm.png)
 
-### Workflow
+# Workflow
 Every time StateMachine.run() is invoked:
 
     1. StateMachine runs the current state.
@@ -19,7 +19,8 @@ Every time StateMachine.run() is invoked:
     5. State returns the next State to StateMachine or itself if no StateTransition should be followed.
     6. If the returned State is different from the current one, StateMachine invokes current State's _leave() method.
 
-### StateMachine
+# Classes
+## StateMachine
 Manage the StateMachine life cycle. Can contain States/varibles/parameters/functions.
 
 Members:
@@ -29,7 +30,7 @@ Members:
   - `get_state(id)`
   - `set_initial_state(state)`
 
-### State
+## State
 ![Structure](https://github.com/omf/psm/blob/master/images/state.png)
 
 A State.
@@ -45,7 +46,7 @@ Members:
   - `task(stateMachine)`: task to always run in every execution.
 
 
-### StateTransition
+## StateTransition
 ![Structure](https://github.com/omf/psm/blob/master/images/transition.png)
 
 A state transition.
@@ -56,7 +57,7 @@ Members:
   - `add_condition(condition)`: adds a TransitionCondition. Adding more than one condition implies an AND operation between them.
   - `follow(stateMachine)`: evals the assigned conditions and returning the next state.
  
-### TransitionCondition [interface]
+## TransitionCondition [interface]
 ![Structure](https://github.com/omf/psm/blob/master/images/condition.png)
 
 A transition condition. Must inherit from this class and override evaluate() and/or reset() methods. The same condition object can be reused in differente StateTransition objects.
@@ -69,7 +70,7 @@ Members:
 
 As they receive a StateMachine as parameter any variable or function belonging to that StateMachine can be used by the TransitionCondition.
 
-### LambdaCondition(TransitionCondition)
+## LambdaCondition(TransitionCondition)
 
 A oneliner condition.
 
@@ -83,12 +84,12 @@ Typically:
 ie:
   - `lambda SM: SM.i == 0`
 
-# Notes
+### Notes
   - A State belongs to one and only one StateMachine
   - A StateTransition belongs to one and only one State
   - A TransitionCondition (if it doesn't preserve any state) can be shared between different States.
 
-### Built-in Types
+# Built-in Types
 Note: a red arrow is an entry point.
 
 ## TrueCondition
