@@ -155,7 +155,8 @@ Element identification:
 - conditions:
   - two: i == 0, i == 1
 
-Steps
+Steps:
+
 1. States are created
 2. Transitions are created
 3. Conditions are created
