@@ -24,10 +24,10 @@ Manage the StateMachine life cycle. Can contain States/varibles/parameters/funct
 
 Members:
 
-	- StateMachine(id)
-	- add_state(state)
-	- get_state(id)
-	- set_initial_state(state)
+  - `StateMachine(id)`
+  - `add_state(state)`
+  - `get_state(id)`
+  - `set_initial_state(state)`
 
 ### State
 ![Structure](https://github.com/omf/psm/blob/master/images/state.png)
@@ -56,3 +56,34 @@ Members:
   - `add_condition(condition)`: adds a TransitionCondition. Adding more than one condition implies an AND operation between them.
   - `follow(stateMachine)`: evals the assigned conditions and returning the next state.
  
+### TransitionCondition [interface]
+![Structure](https://github.com/omf/psm/blob/master/images/condition.png)
+
+A transition condition. Must inherit from this class and override evaluate() and/or reset() methods. The same condition object can be reused in differente StateTransition objects.
+
+Members:
+
+  - `TransitionCondition(id)`
+  - `evaluate(stateMachine)`: overriden to perform the needed operations. Must return True or False
+  - `reset(stateMachine)`: overriden to perform any kind of setup or reset operation before `evaluate()` is executed.
+
+As they receive a StateMachine as parameter any variable or function belonging to that StateMachine can be used by the TransitionCondition.
+
+### LambdaCondition(TransitionCondition)
+
+A oneliner condition.
+
+Miembros:
+
+  - `LambdaCondition(id, lambda)`: receives the lambda expression.
+
+Typically:
+  - `lambda SM: <expression over SM>`
+
+ie:
+  - `lambda SM: SM.i == 0`
+
+### Notes
+  - A State belongs to one and only one StateMachine
+  - A StateTransition belongs to one and only one State
+  - A TransitionCondition (if it doesn't preserve any state) can be shared between different States.
