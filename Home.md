@@ -4,17 +4,10 @@ PSM - Python State Machine
 This is a framework for defining state machines using Python.
 
 Inputs to the state machine should be evaluated on transition states and outputs should be evaluated on states (Moore).
-
-
-
-
-
-
-
-
+___
 # Structure
 ![Structure](https://github.com/omf/psm/blob/master/images/psm.png)
-
+___
 # Workflow
 Every time StateMachine.run() is invoked:
 
@@ -24,7 +17,7 @@ Every time StateMachine.run() is invoked:
     4. Each StateTransition evaluates it's conditions and, if any of them evaluates to true, returns the next State.
     5. State returns the next State to StateMachine or itself if no StateTransition should be followed.
     6. If the returned State is different from the current one, StateMachine invokes current State's _leave() method.
-
+___
 # Classes
 ## StateMachine
 Manage the StateMachine life cycle. Can contain States/varibles/parameters/functions.
@@ -36,6 +29,7 @@ Members:
   - `get_state(id)`
   - `set_initial_state(state)`
 
+___
 ## State
 ![Structure](https://github.com/omf/psm/blob/master/images/state.png)
 
@@ -52,6 +46,7 @@ Members:
   - `task(stateMachine)`: task to always run in every execution.
 
 
+___
 ## StateTransition
 ![Structure](https://github.com/omf/psm/blob/master/images/transition.png)
 
@@ -63,6 +58,7 @@ Members:
   - `add_condition(condition)`: adds a TransitionCondition. Adding more than one condition implies an AND operation between them.
   - `follow(stateMachine)`: evals the assigned conditions and returning the next state.
  
+___
 ## TransitionCondition [interface]
 ![Structure](https://github.com/omf/psm/blob/master/images/condition.png)
 
@@ -76,6 +72,7 @@ Members:
 
 As they receive a StateMachine as parameter any variable or function belonging to that StateMachine can be used by the TransitionCondition.
 
+___
 ## LambdaCondition(TransitionCondition)
 
 A oneliner condition.
@@ -90,11 +87,12 @@ Typically:
 ie:
   - `lambda SM: SM.i == 0`
 
-### Notes
+# Notes
   - A State belongs to one and only one StateMachine
   - A StateTransition belongs to one and only one State
   - A TransitionCondition (if it doesn't preserve any state) can be shared between different States.
 
+___
 # Built-in Types
 Note: a red arrow is an entry point.
 
@@ -103,16 +101,19 @@ Note: a red arrow is an entry point.
 
 Always returns true. Forces a transition between two states
 
+___
 ## FalseCondition
 ![Structure](https://github.com/omf/psm/blob/master/images/false.png)
 
 Always returns zero. Does nothing.
 
+___
 ## OneShotWaitCondition
 ![Structure](https://github.com/omf/psm/blob/master/images/oneshotwait.png)
 
 Decrements counter 't' until zero. At zero returns False.
 
+___
 ## PassThrough
 ![Structure](https://github.com/omf/psm/blob/master/images/passthrough.png)
 
@@ -122,6 +123,7 @@ Members:
 
   - `PassthroughState(id, stateMachine, toState)`: `toState` is the next state
 
+___
 ## WaitState
 ![Structure](https://github.com/omf/psm/blob/master/images/wait.png)
 
@@ -131,6 +133,7 @@ Members:
 
   - `WaitState(id, stateMachine, timeout, toState)`: `timeout` is, actually, how many execution ticks to wait. `toState` is the next state.
 
+___
 ## RetryState
 ![Structure](https://github.com/omf/psm/blob/master/images/retry.png)
 
