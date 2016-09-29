@@ -148,7 +148,7 @@ Members:
 ![Structure](https://github.com/omf/psm/blob/master/images/flipflop.png)
 
 Element identification:
-- estados: 
+- states: 
   - two: A and B
 - transitions:
   - four: a loop in A, a loop in B, a transition from A to B and a transition from B to A.
@@ -156,12 +156,12 @@ Element identification:
   - two: i == 0, i == 1
 
 Steps
-- States are created
-- Transitions are created
-- Conditions are created
-- Conditions are assigned to Transitions
-- Transitions are assigned to States
-- An initial state is specified
+1. States are created
+2. Transitions are created
+3. Conditions are created
+4. Conditions are assigned to Transitions
+5. Transitions are assigned to States
+6. An initial state is specified
 
 Code
 
