@@ -144,4 +144,85 @@ Members:
  - `set_ok_transition(okCondition, toState)`
  - `set_retry_error_transition(retryErrorCondition, retryToState, errorToState)`
 
+# Example: Flip-Flop
+![Structure](https://github.com/omf/psm/blob/master/images/flipflop.png)
 
+Element identification:
+- estados: 
+  - two: A and B
+- transitions:
+  - for: a loop in A, a loop in B, a transition from A to B and a transition from B to A.
+- conditions:
+  - two: i == 0, i == 1
+
+Steps
+- States are created
+- Transitions are created
+- Conditions are created
+- Conditions are assigned to Transitions
+- Transitions are assigned to States
+- An initial state is specified
+
+Code
+
+    import epsm
+    
+    class FlipFlop(StateMachine):
+        def __init__(self, id):
+            self.i = 0 #variable de máquina de estados
+    
+            self._initStateMachine()
+    
+    
+        def _initStateMachine(self):
+            # estados (dos: A y B)
+            A = State("A", self)
+            B = State("B", self)
+    
+            # transiciones (cuatro: un bucle en A, un bucle en B, una transición de A a B y otra de B a A)
+            stayA = StateTransition("stayA")
+            stayB = StateTransition("stayB")
+            aToB = StateTransition("A to B")
+            bToA = StateTransition("B to A")
+    
+    #condiciones (dos: i == 0 e i == 1)
+    i0 = LambdaCondition("i == 0", lambda SM: SM.i == 0)
+    i1 = LambdaCondition("i == 1", lambda SM: SM.i == 1)
+    
+    # asignación de condiciones a transiciones
+    stayA.add_condition(i0)
+    stayB.add_condition(i1)
+    aToB.add_condition(i1)
+    bToA.add_condition(i0)
+    
+    # asignación de transiciones a estados
+    A.set_stay_transition(stayA)
+    A.add_state_transition(aToB, B)
+    B.set_stay_transition(stayB)
+    B.add_state_transition(bToA, A)
+    
+    self.set_initial_state(A)
+    
+    En un programa de prueba:
+    
+    flipflop = FlipFlop("FLIPFLOP")
+    
+    # el estado inicial de la máquina es el primer estado creado ("A" en este caso)
+    # aquí entramos y permanecemos en A
+    flipflop.i = 0
+    flipflop.run()
+    flipflop.run()
+    flipflop.run()
+    
+    # forzamos cambio de estado por la condición "i == 1"
+    flipflop.i = 1
+    flipflop.run() #se traza toda la transición (junto con la condición que la provocó) y la salida de A
+    flipflop.run() #se traza la entrada a B
+    flipflop.run() #permanecemos en B
+    
+    # forzamos cambio de estado por la condición "i == 0"
+    flipflop.i = 0
+    flipflop.run()
+    flipflop.run()
+    flipflop.run()
+    
