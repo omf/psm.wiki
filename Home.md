@@ -83,7 +83,7 @@ Typically:
 ie:
   - `lambda SM: SM.i == 0`
 
-### Notes
+# Notes
   - A State belongs to one and only one StateMachine
   - A StateTransition belongs to one and only one State
   - A TransitionCondition (if it doesn't preserve any state) can be shared between different States.
@@ -91,22 +91,22 @@ ie:
 ### Built-in Types
 Note: a red arrow is an entry point.
 
-### TrueCondition
+## TrueCondition
 ![Structure](https://github.com/omf/psm/blob/master/images/true.png)
 
 Always returns true. Forces a transition between two states
 
-### FalseCondition
+## FalseCondition
 ![Structure](https://github.com/omf/psm/blob/master/images/false.png)
 
 Always returns zero. Does nothing.
 
-### OneShotWaitCondition
+## OneShotWaitCondition
 ![Structure](https://github.com/omf/psm/blob/master/images/oneshotwait.png)
 
 Decrements counter 't' until zero. At zero returns False.
 
-### PassThrough
+## PassThrough
 ![Structure](https://github.com/omf/psm/blob/master/images/passthrough.png)
 
 It's composed by a State and one TrueCondition. Used to perform some operations and continue to the next state.
@@ -115,7 +115,7 @@ Members:
 
   - `PassthroughState(id, stateMachine, toState)`: `toState` is the next state
 
-### WaitState
+## WaitState
 ![Structure](https://github.com/omf/psm/blob/master/images/wait.png)
 
 Using OneShotWaitCondition, represents a waiting state that doesn't stop the StateMachine execution (it waits 'ticks' not time).
@@ -124,7 +124,7 @@ Members:
 
   - `WaitState(id, stateMachine, timeout, toState)`: `timeout` is, actually, how many execution ticks to wait. `toState` is the next state.
 
-### RetryState
+## RetryState
 ![Structure](https://github.com/omf/psm/blob/master/images/retry.png)
 
 Composed by a OneShotWaitCondition, an OK condition, an Error/Retry condition and the OK, RETRY and ERROR states plus a wating time and number of retries.
