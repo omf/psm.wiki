@@ -3,7 +3,7 @@ PSM - Python State Machine
 # Descripción
 This is a framework for defining state machines using Python.
 
-Inputs to the state machine should be evaluated on transition states and outputs should be evaluated on states (Moore state machine).
+Inputs to the state machine should be evaluated on transition states and outputs should be evaluated on states (Moore).
 
 
 # Structure
